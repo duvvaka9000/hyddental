@@ -7,35 +7,35 @@ const reviews = [
     time: "2 weeks ago",
     initial: "R",
     color: "bg-blue-500",
-    text: "Best Dentist in KandivaliI am currently doing my Invisalign treatment with DR. Drishti at DR. Drishti who is a Certified Invisalign Provider, and I am so happy with the results. The aligners are comfortable and the process has been very smooth.",
+    text: "Best Dentist in Hyderabad i am currently doing my Invisalign treatment with Dr. Ravi  at Dr. Ravi  who is a Certified Invisalign Provider, and I am so happy with the results. The aligners are comfortable and the process has been very smooth.",
   },
   {
     name: "Jahnvi Trivedi",
     time: "1 day ago",
     initial: "J",
     color: "bg-red-500",
-    text: "I have visited here for my tooth filing and DR. Drishti did take good care, did suggest all the possible options and did the treatment very well. Thanks to his skills, would highly recommend him to anyone.",
+    text: "I have visited here for my tooth filing and Dr. Ravi  did take good care, did suggest all the possible options and did the treatment very well. Thanks to his skills, would highly recommend him to anyone.",
   },
   {
     name: "Pintu Sk",
     time: "2 months ago",
     initial: "P",
     color: "bg-green-500",
-    text: "The Dentist DR. Drishti extremely warm, friendly and easy to work with. helped me get set up to remove the wisdom teeth which were causing severe pain. will definitely be coming back for my dental care.",
+    text: "The Dentist Dr. Ravi  extremely warm, friendly and easy to work with. helped me get set up to remove the wisdom teeth which were causing severe pain. will definitely be coming back for my dental care.",
   },
   {
     name: "Ajay Pandey",
     time: "a month ago",
     initial: "A",
     color: "bg-purple-500",
-    text: "Happy with Minimum visit painless, bloodless and suturless single unit dental implant treatment done from DR. Drishti and again I am saying that satisfied with overall result. Highly recommend DR. Drishti, Dahisar.",
+    text: "Happy with Minimum visit painless, bloodless and suturless single unit dental implant treatment done from Dr. Ravi  and again I am saying that satisfied with overall result. Highly recommend Dr. Ravi , Dahisar.",
   },
   {
     name: "Anita Dheevaar",
     time: "2 months ago",
     initial: "A",
     color: "bg-orange-500",
-    text: "I came from naigaon(East) to do my tooth removal dental treatment from DR. Drishti... DR. Drishti, Kandivaliprovided me with best dental care experience I have had till now. Professional, courteous, friendly and extremely helpful.",
+    text: "I came from KPHB to do my tooth removal dental treatment from Dr. Ravi ... Dr. Ravi , provided me with best dental care experience I have had till now. Professional, courteous, friendly and extremely helpful.",
   },
 ];
 
@@ -152,7 +152,7 @@ export default function ReviewsSection() {
   </a>
 
   <a
-    href="https://www.google.com/search?q=DR.+Drishti%27s+Parshwa+Dental+Clinic&rlz=1C1FHFK_enIN1184IN1184&oq=DR.+Drishti%27s+Parshwa+Dental+Clinic&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQRRg8MgYIAhBFGDwyBggDEEUYPNIBBzczNGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8#lrd=0x3be7b75728e33b75:0xd1fedbec93e15290,3,,,,"
+    href="https://www.google.com/search?sca_esv=317ac58a646953f7&rlz=1C1FHFK_enIN1184IN1184&sxsrf=ANbL-n6QwymY1LwWCw-C2BhQenz0tLZn1Q:1779707457464&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOVP1gnWU5_Sck6alTtX0m5GNKUZ5xMB-wBnQ1pSnOxaK-NaqOoHVoHw7ayxrBsTPBk8WUAok-Qlv3HQ0QdYeTN5WW01HVwgjl16FPH2vAoiJQxft1w%3D%3D&q=RITHIKA+DENTAL+CARE+Reviews&sa=X&ved=2ahUKEwianbn2ptSUAxXwbWwGHe2PCP0Q0bkNegQIJRAF&biw=1280&bih=813&dpr=0.8#lrd=0x3bcb911acb60e843:0x98084f7154ff9d15,3,,,,"
     target="_blank"
     rel="noreferrer"
     className="inline-flex items-center gap-2 rounded-md bg-amber-400 px-5 py-2 text-sm font-semibold text-black shadow-sm transition hover:bg-amber-300"

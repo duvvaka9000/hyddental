@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Phone, MapPin, MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,6 +7,7 @@ import { useSubmitContactForm } from "@workspace/api-client-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import {
   Form,
   FormControl,
@@ -17,219 +17,680 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
+import {
+  Send,
+  Plus
+  
+  } from "lucide-react";
+
+
+
 const contactFormSchema = z.object({
-  name: z.string().min(1, "Name is required").max(100),
-  phone: z.string().min(1, "Phone number is required").max(20),
-  message: z.string().max(1000).optional(),
+
+  name: z.string()
+    .min(1,"Name is required"),
+
+  phone: z.string()
+    .min(1,"Phone required"),
+
+  message: z.string()
+    .optional(),
+
 });
 
-type ContactFormValues = z.infer<typeof contactFormSchema>;
 
-export default function ContactSection() {
-  const { toast } = useToast();
-  const submitForm = useSubmitContactForm();
 
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      message: "",
-    },
-  });
+type ContactFormValues =
+z.infer<typeof contactFormSchema>;
 
-  const onSubmit = (values: ContactFormValues) => {
-    submitForm.mutate(
-      { data: values },
-      {
-        onSuccess: () => {
-          toast({
-            title: "Message Sent",
-            description: "We'll get back to you shortly. Thank you!",
-          });
-          form.reset();
-        },
-        onError: () => {
-          toast({
-            title: "Something went wrong",
-            description: "Please try again or call us directly.",
-            variant: "destructive",
-          });
-        },
-      }
-    );
-  };
 
-  const whatsappUrl = `https://wa.me/+9108329064978?text=${encodeURIComponent("Hi, I want to book an appointment")}`;
 
-  return (
-    <section id="contact" className="py-24 bg-secondary/30">
-      <div className="container mx-auto px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-2xl mx-auto mb-16"
-        >
-  
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mt-3 mb-4">
-            Book Your Appointment
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Reach out to us for any queries or to schedule your visit.
-            <br />
-            We are here to help you achieve the smile you deserve.
-          </p>
-        </motion.div>
+export default function ContactSection(){
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col gap-6"
-          >
-            <div className="flex flex-col gap-4">
-              <a
-                href="tel:+9108329064978"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-background border border-border/50 hover:border-primary/30 hover:shadow-md transition-all group"
-                data-testid="link-call"
-              >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 group-hover:bg-primary flex items-center justify-center transition-all">
-                  <Phone className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm text-muted-foreground font-medium">Call Us Now</span>
-                  <span className="text-lg font-display font-bold text-foreground">+91 08329064978</span>
-                </div>
-              </a>
+const { toast } =
+useToast();
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-background border border-border/50 hover:border-[#25D366]/30 hover:shadow-md transition-all group"
-                data-testid="link-whatsapp"
-              >
-                <div className="w-14 h-14 rounded-xl bg-[#25D366]/10 group-hover:bg-[#25D366] flex items-center justify-center transition-all">
-                  <MessageCircle className="w-6 h-6 text-[#25D366] group-hover:text-white transition-colors" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm text-muted-foreground font-medium">WhatsApp Us</span>
-                  <span className="text-lg font-display font-bold text-foreground">Chat Now</span>
-                </div>
-              </a>
+const submitForm =
+useSubmitContactForm();
 
-              <div className="flex gap-4 p-5 rounded-2xl bg-background border border-border/50">
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <MapPin className="w-6 h-6 text-primary" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm text-muted-foreground font-medium">Visit Us</span>
-                  <span className="text-sm font-medium text-foreground leading-relaxed">
-                    Shop No 2, Shri yamuna chs, opp. Boraspada Road, Kandivali, Mahavir Nagar, Kandivali West, Mumbai, Maharashtra 400067
-                  </span>
-                </div>
-              </div>
-            </div>
 
-            <div className="rounded-2xl overflow-hidden h-[250px] bg-muted/30 border border-border/50">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3767.6176526873123!2d72.8444552!3d19.211895200000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b75728e33b75%3A0xd1fedbec93e15290!2sDR.%20Drishti&#39;s%20Parshwa%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1776323172718!5m2!1sen!2sin"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Parshwa  Dental Clinic Location"
-              />
-              
-            </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="p-8 rounded-2xl bg-background border border-border/50 shadow-sm">
-              <h3 className="text-xl font-display font-bold text-foreground mb-6">Send Us a Message</h3>
+const form =
+useForm<ContactFormValues>({
 
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Your Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter your name" {...field} data-testid="input-name" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+resolver:
+zodResolver(
+contactFormSchema
+),
 
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Phone Number</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Enter your phone number" {...field} data-testid="input-phone" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+defaultValues:{
 
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Message (optional)</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="Tell us about your dental concern..."
-                            rows={4}
-                            {...field}
-                            data-testid="input-message"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+name:"",
+phone:"",
+message:"",
 
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full rounded-full font-semibold text-base h-14 shadow-lg shadow-primary/20 hover:shadow-xl mt-2"
-                    disabled={submitForm.isPending}
-                    data-testid="button-submit-contact"
-                  >
-                    {submitForm.isPending ? (
-                      "Sending..."
-                    ) : (
-                      <>
-                        Send Message
-                        <Send className="w-5 h-5 ml-2" />
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </Form>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
 }
+
+});
+
+
+
+const onSubmit = (
+values:
+ContactFormValues
+)=>{
+
+submitForm.mutate(
+
+{ data: values },
+
+{
+
+onSuccess:()=>{
+
+toast({
+
+title:
+"Message Sent",
+
+description:
+"We'll contact you shortly."
+
+});
+
+form.reset();
+
+},
+
+
+onError:()=>{
+
+toast({
+
+title:
+"Error",
+
+description:
+"Please try again.",
+
+variant:
+"destructive"
+
+})
+
+}
+
+}
+
+)
+
+}
+
+const faqs = [
+
+  {
+  question:
+  "Who is the best dentist in Hyderabad?",
+  
+  answer:
+  "RITHIKA DENTAL CARE provides advanced painless dental treatments."
+  
+  },
+  
+  {
+  question:
+  "How much does root canal treatment cost?",
+  
+  answer:
+  "Cost depends on tooth condition and complexity."
+  
+  },
+  
+  {
+  question:
+  "Is dental treatment painful?",
+  
+  answer:
+  "Modern treatments are mostly painless."
+  
+  },
+  
+  {
+  question:
+  "How often should I visit dentist?",
+  
+  answer:
+  "Every 6 months."
+  
+  },
+  
+  {
+  question:
+  "Do you provide emergency treatment?",
+  
+  answer:
+  "Yes, emergency care available."
+  
+  },
+  
+  {
+  question:
+  "Do you offer cosmetic dentistry?",
+  
+  answer:
+  "Yes, whitening and smile design available."
+  
+  },
+  
+  {
+  question:
+  "Is teeth whitening safe?",
+  
+  answer:
+  "Yes under dentist supervision."
+  
+  },
+  
+  ];
+
+return(
+
+<section
+id="contact"
+className="
+py-24
+bg-secondary/30
+"
+>
+
+
+<div className="
+container
+mx-auto
+px-4
+">
+
+
+
+{/* HEADER */}
+
+<motion.div
+
+initial={{
+opacity:0,
+y:20
+}}
+
+whileInView={{
+opacity:1,
+y:0
+}}
+
+viewport={{
+once:true
+}}
+
+className="
+text-center
+mb-16
+"
+
+>
+
+<h2 className="
+text-4xl
+font-bold
+mb-4
+">
+
+Book Your Appointment
+
+</h2>
+
+
+
+<p className="
+text-muted-foreground
+">
+
+Reach out to us
+for any queries
+or schedule
+your visit.
+
+</p>
+
+</motion.div>
+
+
+
+
+
+
+{/* TOP */}
+
+<div className="
+grid
+lg:grid-cols-2
+gap-10
+mb-16
+">
+
+
+
+
+
+{/* FORM */}
+
+<div className="
+bg-background
+border
+rounded-2xl
+p-8
+shadow-sm
+">
+
+
+<h3 className="
+text-2xl
+font-bold
+mb-8
+">
+
+Send Us A Message
+
+</h3>
+
+
+
+<Form {...form}>
+
+<form
+
+onSubmit={
+
+form.handleSubmit(
+onSubmit
+)
+
+}
+
+className="
+space-y-5
+"
+
+>
+
+
+<FormField
+
+control={
+form.control
+}
+
+name="name"
+
+render={({
+
+field
+
+})=>(
+
+<FormItem>
+
+<FormLabel>
+
+Your Name
+
+</FormLabel>
+
+
+<FormControl>
+
+<Input
+
+placeholder="
+Enter your name
+"
+
+{...field}
+
+/>
+
+</FormControl>
+
+
+<FormMessage/>
+
+</FormItem>
+
+)}
+
+/>
+
+
+
+
+<FormField
+
+control={
+form.control
+}
+
+name="phone"
+
+render={({
+
+field
+
+})=>(
+
+<FormItem>
+
+<FormLabel>
+
+Phone Number
+
+</FormLabel>
+
+
+<FormControl>
+
+<Input
+
+placeholder="
+Phone"
+
+{...field}
+
+/>
+
+</FormControl>
+
+
+<FormMessage/>
+
+</FormItem>
+
+)}
+
+/>
+
+
+
+
+
+<FormField
+
+control={
+form.control
+}
+
+name="message"
+
+render={({
+
+field
+
+})=>(
+
+<FormItem>
+
+<FormLabel>
+
+Message
+
+</FormLabel>
+
+
+<FormControl>
+
+<Textarea
+
+rows={5}
+
+placeholder="
+Tell us about your concern..."
+
+{...field}
+
+/>
+
+</FormControl>
+
+</FormItem>
+
+)}
+
+/>
+
+
+
+
+
+<Button
+
+type="submit"
+
+className="
+w-full
+h-14
+"
+
+>
+
+{
+
+submitForm.isPending
+
+?
+
+"Sending..."
+
+:
+
+<>
+
+Send Message
+
+<Send
+className="
+ml-2
+w-5
+h-5
+"
+/>
+
+</>
+
+}
+
+</Button>
+
+
+</form>
+
+</Form>
+
+
+
+
+<div className="
+mt-8
+space-y-2
+text-sm
+text-muted-foreground
+">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+{/* MAP */}
+
+<div className="
+rounded-2xl
+overflow-hidden
+border
+h-[500px]
+">
+
+<iframe
+
+src="
+https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d60899.93116448038!2d78.4162887!3d17.4479505!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb911acb60e843%3A0x98084f7154ff9d15!2sRITHIKA%20DENTAL%20CARE!5e0!3m2!1sen!2sin!4v1779703282313!5m2!1sen!2sin
+"
+
+className="
+w-full
+h-full
+"
+
+style={{
+border:0
+}}
+
+allowFullScreen
+
+loading="lazy"
+
+title="
+Clinic Map
+"
+
+/>
+
+</div>
+</div>
+{/* FAQ */}
+<div className="mt-20">
+
+<h2 className="
+text-4xl
+font-bold
+text-center
+text-red-600
+mb-12
+">
+
+Frequently Asked Questions
+
+</h2>
+
+
+
+<div className="
+max-w-5xl
+mx-auto
+space-y-4
+">
+
+{
+
+faqs.map((faq,index)=>(
+
+<details
+
+key={index}
+
+className="
+bg-white
+rounded-2xl
+border
+shadow-sm
+overflow-hidden
+group
+"
+
+>
+
+<summary
+
+className="
+flex
+justify-between
+items-center
+p-6
+cursor-pointer
+font-semibold
+text-lg
+list-none
+"
+
+>
+
+{faq.question}
+
+
+
+<div className="
+w-10
+h-10
+rounded-full
+bg-gray-100
+
+flex
+items-center
+justify-center
+
+group-open:rotate-45
+
+transition
+duration-300
+">
+
+<Plus
+className="
+w-5
+h-5
+"
+/>
+
+</div>
+
+
+</summary>
+
+
+
+
+<div className="
+px-6
+pb-6
+text-muted-foreground
+leading-8
+">
+
+{faq.answer}
+
+</div>
+
+
+
+</details>
+
+))
+
+}
+
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+)
+
+}
+

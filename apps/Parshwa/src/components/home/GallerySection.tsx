@@ -23,8 +23,8 @@ const galleryImages: Record<
 > = {
   transformations: [
     {
-      before: "/gallery/1.jpg",
-      after: "/gallery/2.jpg",
+      before: "/gallery/i1.jpg",
+      after: "/gallery/i2.jpg",
       alt: "Smile Transformation 1",
     },
     {
@@ -46,12 +46,13 @@ const galleryImages: Record<
   clinic: [
     { src: "/gallery/clinic.png", alt: "Clinic Reception" },
     { src: "/gallery/eqp.png", alt: "Treatment Room" },
-    { src: "/gallery/eqp1.png", alt: "Treatment Room 2" },
-    { src: "/gallery/clinic.png", alt: "Clinic Reception 2" },
+    { src: "/gallery/t2.png", alt: "Treatment Room" },
+    { src: "/gallery/rep.png", alt: "Clinic Reception" },
+    { src: "/gallery/rep2.png", alt: "Clinic Reception" },
   ],
   equipment: [
-    { src: "/gallery/full.png", alt: "Modern Equipment" },
-    { src: "/gallery/full.png", alt: "Modern Equipment 2" },
+    { src: "/gallery/eqp.png", alt: "Modern Equipment" },
+    { src: "/gallery/eqp1.png", alt: "Modern Equipment" },
   ],
 };
 

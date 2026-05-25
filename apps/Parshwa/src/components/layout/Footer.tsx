@@ -42,11 +42,11 @@ export default function Footer() {
   />
 </div>
               <div className="flex flex-col">
-                <span className="font-display font-bold text-xl leading-none text-white">Parshwa  Dental Clinic</span>
+                <span className="font-display font-bold text-xl leading-none text-white">RITHIKA DENTAL CARE</span>
               </div>
             </div>
             <p className="text-background/70 text-sm leading-relaxed max-w-sm">
-              Providing modern, painless dental treatments using advanced technology and personalized care in Kandivali West, Mumbai.
+              Providing modern, painless dental treatments using advanced technology and personalized care in Madhura Nagar, Hyderabad.
             </p>
             <div className="flex items-center gap-4 mt-2">
               <a 
@@ -98,20 +98,20 @@ export default function Footer() {
               <li className="flex gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
-                  Shop No 2, Shri yamuna chs, opp. Boraspada Road, Kandivali, Mahavir Nagar, Kandivali West, Mumbai, Maharashtra 400067
+                Mohammad castle, Near Madhura Nagar Metro Station, Lata Enclave, Madhura Nagar, Hyderabad, Telangana 500038
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary shrink-0" />
-                <a href="tel:+9108329064978" className="hover:text-primary transition-colors">
-                  +91 08329064978
+                <a href="tel:+9108639690851" className="hover:text-primary transition-colors">
+                  +91 08639690851
                 </a>
               </li>
               <li className="flex gap-3">
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-1">
-                  <span>Mon-Sat: 10AM - 2PM, 5:30PM - 10PM</span>
-                  <span>Sunday: By Appointment</span>
+                  <span>Mon-Sat: 10AM - 9:30PM</span>
+                  <span>Sunday: 10AM - 12:30PM</span>
                 </div>
               </li>
             </ul>
@@ -121,7 +121,7 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-8 mt-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-background/50 text-sm text-center md:text-left">
-            © {new Date().getFullYear()} Parshwa  Dental Clinic. All rights reserved.
+            © {new Date().getFullYear()} RITHIKA DENTAL CARE. All rights reserved.
           </p>
         </div>
       </div>
